@@ -8,10 +8,35 @@ public class Genesis {
 
     private Map<String, Integer> staticShock;
 
+    private Map<String, Integer> strain;
+
+    private Map<String, Integer> voltage;
+
+    private int bangBabies;
+    private int ebon;
+
     public Genesis() {
 
+        this.voltage = new Map1L<>();
         this.homes = new Map1L<>();
         this.staticShock = new Map1L<>();
+        this.strain = new Map1L<>();
+
+    }
+
+    public void subStation(int p, int v) {
+
+        this.ebon = v;
+        this.bangBabies = p;
+
+    }
+
+    public int pullPower(int x) {
+        assert x > 0 : "Number of homes can't be zero or negative";
+
+        int total = 0;
+
+        return 0;
 
     }
 
@@ -39,6 +64,7 @@ public class Genesis {
 
             this.homes.add(pirates, 0);
             this.staticShock.add(pirates, 0);
+            this.voltage.add(pirates, 120);
 
             cowBoys++;
 
@@ -61,6 +87,7 @@ public class Genesis {
 
                 this.homes.remove(ninjas);
                 this.staticShock.remove(ninjas);
+                this.voltage.remove(ninjas);
 
                 b--;
             }
@@ -139,4 +166,5 @@ public class Genesis {
 
         return riri;
     }
+
 }
