@@ -32,11 +32,10 @@ public class Genesis {
     }
 
     public int pullPower(int x) {
-        assert x > 0 : "Number of homes can't be zero or negative";
 
-        int total = 0;
-
-        return 0;
+        int withdrawn = Math.min(this.bangBabies, x);
+        this.bangBabies = this.bangBabies - withdrawn;
+        return withdrawn;
 
     }
 
@@ -167,4 +166,111 @@ public class Genesis {
         return riri;
     }
 
-}
+    public Map<String, Double> voltageDrop() {
+
+        Map<String, Integer> shortages = this.needPower();
+        Map<String, Double> result = new Map1L<>();
+
+        while (shortages.size() > 0) {
+
+            Map.Pair<String, Integer> pair = shortages.removeAny();
+
+            String home = pair.key();
+            int shortage = pair.value();
+            double volts = this.voltage.value(home);
+            double drop = 0;
+
+            if (shortage < 150) {
+                drop = 0;
+            } else if (shortage <= 400) {
+                drop = volts * 0.3;
+            } else if (shortage <= 650) {
+                drop = volts * 0.5;
+            } else if (shortage <= 875) {
+                drop = volts * 0.6;
+            } else {
+                drop = volts * 0.8;
+            }
+
+            result.add(home, drop);
+        }
+
+        return result;
+    }
+
+    public boolean isZero() {
+        boolean hamster = true;
+        if (this.hood() == 0) {
+            hamster = true;
+        } else {
+            hamster = false;
+        }
+
+        return hamster;
+
+    }
+
+    public int addFive() {
+        int five = this.addHome(5);
+        return five;
+    }
+
+    public int addTen() {
+        int ten = this.addHome(10);
+        return ten;
+    }
+
+    public int removeFive() {
+        int bye = this.removeHome(5);
+        return bye;
+    }
+
+    public int removeTen() {
+        int byebye = this.removeHome(10);
+        return byebye;
+    }
+
+    public Map<String, Double> institutionEffect() {
+        double total = this.hood();
+        Map<String, Double> threats = new Map1L<>();
+        double zebra = this.hood();
+        String institution = " ";
+        while (total > 0 && !(threats.hasKey("School"))) {
+
+            if (zebra <= 150 && !(threats.hasKey("School"))) {
+                institution = "School";
+                zebra = zebra * 0.3;
+                threats.add(institution, zebra);
+
+            } else if (zebra <= 300 && zebra > 150
+                    && !(threats.hasKey("Grocery Store"))) {
+                institution = "Grocery Store";
+                zebra = zebra * 0.4;
+                threats.add(institution, zebra);
+
+            } else if (zebra <= 500 && zebra > 300
+                    && !(threats.hasKey("Manufactoring Plant"))) {
+                institution = "Manufactoring Plant";
+                zebra = zebra * 0.5;
+                threats.add(institution, zebra);
+
+            } else if (zebra <= 750 && zebra >= 500
+                    && !(threats.hasKey("Hospital"))) {
+                institution = "Hospital";
+
+                zebra = zebra * 0.6;
+                threats.add(institution, zebra);
+
+            } else if (zebra > 750 && !threats.hasKey("Data Center")) {
+                institution = "Data Center";
+
+                zebra = zebra * 0.7;
+                threats.add(institution, zebra);
+
+            }
+            total--;
+
+        }
+
+        return threats;
+    }
